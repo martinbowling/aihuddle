@@ -1,0 +1,32 @@
+# huddle.toml for a team that wants every change reviewed by several agents.
+# Commit it to the repository so everyone gets the same plans.
+
+roster = ["lead", "codex", "gemini"]
+default_plan = "review"
+
+# Claude Code as the lead, with the house rules every time it starts.
+[agents.lead]
+cli = "claude"
+effort = "high"
+instructions = "Follow the conventions in CONTRIBUTING.md. Cite file paths and line numbers for every claim."
+
+# A second Codex agent with more reasoning, for security passes.
+[agents.auditor]
+cli = "codex"
+effort = "high"
+instructions = "You are a security reviewer. Assume the input is hostile."
+
+[roles]
+security = "Review the work above for security holes: injection, path traversal, secrets in code, unchecked input, unsafe defaults. Rank them by impact and tie each to a file and line. Reply PASS if you find none."
+
+[roles.tests]
+prompt = "Check that the change above is covered by tests. Name each behaviour that is not tested and the test that would catch a regression. Reply PASS if coverage is adequate."
+gate = true
+
+[plans]
+# Review a diff: git diff main > /tmp/change.diff, then huddle "Review this change" --attach /tmp/change.diff
+review = "lead > codex:attack + gemini:break > lead:rewrite > codex:retest"
+# Add the auditor: huddle -a lead,codex,gemini,auditor -p audit "..."
+audit = "lead > auditor:security + codex:tests > lead:rewrite"
+# Make the change, then review it. Run with --write.
+ship-it = "lead:build > codex:attack + gemini:tests > lead:fix > codex:retest"

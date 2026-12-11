@@ -1,0 +1,20 @@
+# huddle.toml for investigations: root-cause hunts, codebase questions, technology choices.
+
+# claude-scout is in the roster so the "deep" plan below can name it.
+roster = ["claude", "claude-scout", "gemini", "codex"]
+default_plan = "deep"
+
+# A cheaper Claude for the many scouting calls, the default Claude for planning and the final answer.
+[agents.claude-scout]
+cli = "claude"
+model = "sonnet"
+
+[roles.sources]
+prompt = "List the claims in the work above that rest on a source, and check each one against the source itself: the code, the docs, or the page. Say which hold, which do not, and which you could not check."
+sees = "all"
+
+[plans]
+# Plan, investigate in parallel twice, answer.
+deep = "claude:plan > claude-scout:scout + gemini:scout + codex:scout > claude:gaps > claude-scout:scout + gemini:scout > claude:final"
+# Everyone answers alone, then one agent checks the sources before the final answer.
+compare = "claude + gemini + codex > codex:sources > claude:final > claude:note"

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aihuddle"
+version = "0.1.0"
+description = "Huddle the AI agent CLIs on your machine (Claude Code, Codex, Gemini CLI...) on your own subscriptions, in any order, on one task."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = [
+    "ai", "agents", "cli", "claude-code", "codex", "gemini-cli", "copilot",
+    "code-review", "multi-agent", "llm", "orchestration",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/martinbowling/aihuddle"
+Documentation = "https://github.com/martinbowling/aihuddle#readme"
+Source = "https://github.com/martinbowling/aihuddle"
+Issues = "https://github.com/martinbowling/aihuddle/issues"
+Changelog = "https://github.com/martinbowling/aihuddle/commits/main"
+
+[project.scripts]
+huddle = "aihuddle.cli:entry"
+aihuddle = "aihuddle.cli:entry"
+
+[tool.setuptools]
+packages = ["aihuddle"]

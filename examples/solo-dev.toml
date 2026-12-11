@@ -1,0 +1,15 @@
+# huddle.toml for one developer with a Claude plan and a ChatGPT plan.
+# Copy it to your project as huddle.toml, or to ~/.config/aihuddle/config.toml for every project.
+
+# Claude leads; Codex checks its work.
+roster = ["claude", "codex"]
+
+# Without -p: Claude answers, Codex attacks, Claude repairs, Codex retests.
+default_plan = "check"
+
+[plans]
+check = "claude > codex:attack > claude:rewrite > codex:retest"
+# A quick second opinion: Claude's answer plus Codex's review of it.
+second = "claude > codex:review"
+# Make a change with Claude and have Codex review it. Run with --write.
+change = "claude:build > codex:attack > claude:fix"
